@@ -19,33 +19,35 @@ const Second = () => {
       });
   }, []);
 
-  if (loading) return <p>Loading.........</p>;
-  if (error) return <p>Error occuring .....</p>;
+  if (loading) return <p role="status">Loading users...</p>;
+  if (error) return <p role="alert">Could not load users: {error}</p>;
 
   return (
-    <div className="w-full h-full flex flex-col justify-start items-center  p-5">
-      <h2 className="font-sans text-3xl font-semibold capitalize text-red-500 p-0">
-        Axios API data
+    <section className="w-full">
+      <h2 className="mb-4 text-center font-sans text-2xl font-semibold text-red-500 sm:text-3xl">
+        Axios API data: users
       </h2>
-      <table className="table-fixed border-separate border-spacing-3">
-        <thead>
-          <tr>
-            <th className="border border-gray-300 p-2">User ID</th>
-            <th className="border border-gray-300 p-2">User Name</th>
-            <th className="border border-gray-300 p-2">User Email</th>
-          </tr>
-        </thead>
-        <tbody>
-          {userdata.map((data) => (
-            <tr key={data.id}>
-              <td>{data.id}</td>
-              <td>{data.name}</td>
-              <td>{data.email}</td>
+      <div className="w-full overflow-x-auto rounded-lg">
+        <table className="w-full min-w-[520px] table-fixed border-collapse">
+          <thead>
+            <tr>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User ID</th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User Name</th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User Email</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {userdata.map((data) => (
+              <tr key={data.id}>
+                <td className="border border-gray-300 p-2">{data.id}</td>
+                <td className="border border-gray-300 p-2">{data.name}</td>
+                <td className="break-all border border-gray-300 p-2">{data.email}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 };
 

@@ -7,11 +7,11 @@ const First = () => {
 
   useEffect(() => {
     fetch("https://jsonplaceholder.typicode.com/posts")
-      .then((Response) => {
-        if (!Response.ok) {
+      .then((response) => {
+        if (!response.ok) {
           throw new Error("Failed to fetch data");
         }
-        return Response.json();
+        return response.json();
       })
       .then((data) => {
         setData(data);
@@ -23,38 +23,45 @@ const First = () => {
       });
   }, []);
 
-  //manage loading and error states
-  if (loading) return <p>Loading......</p>;
-  if (error) return <p>Error:</p>;
+  if (loading) return <p role="status">Loading posts...</p>;
+  if (error) return <p role="alert">Could not load posts: {error}</p>;
 
   return (
-    <>
-      <div className="w-full h-full flex flex-col p-5">
-        <h2 className="font-sans text-3xl font-semibold normal text-red-500 text-center">
-          API data in React.jsx
-        </h2>
-        <table className=" border-separate border-spacing-3">
+    <section className="w-full">
+      <h2 className="mb-4 text-center font-sans text-2xl font-semibold text-red-500 sm:text-3xl">
+        API data in React.jsx
+      </h2>
+      <div className="w-full overflow-x-auto rounded-lg">
+        <table className="w-full min-w-[720px] border-collapse">
           <thead>
             <tr>
-              <th className="border border-gray-300 p-2"><strong>UserID</strong></th>
-              <th className="border border-gray-300 p-2"><strong>ID</strong></th>
-              <th className="border border-gray-300 p-2 text-left"><strong>Post Title</strong></th>
-              <th className="border border-gray-300 p-2 text-left"><strong>Post Body</strong></th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
+                User ID
+              </th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
+                ID
+              </th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
+                Post Title
+              </th>
+              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
+                Post Body
+              </th>
             </tr>
           </thead>
           <tbody>
             {data.map((post) => (
-              <tr key={post.id} >
-                <td className="border border-gray-300 p-2 text-center"> {post.userId} </td>
-                <td className="border border-gray-300 p-2 text-center"> {post.id} </td>
-                <td className="border border-gray-300 p-2 text-justify"> {post.title} </td>
-                <td className="border border-gray-300 p-2 text-justify"> {post.body} </td>
+              <tr key={post.id}>
+                <td className="border border-gray-300 p-2 text-center">{post.userId}</td>
+                <td className="border border-gray-300 p-2 text-center">{post.id}</td>
+                <td className="border border-gray-300 p-2">{post.title}</td>
+                <td className="border border-gray-300 p-2">{post.body}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </>
+    </section>
   );
 };
 
