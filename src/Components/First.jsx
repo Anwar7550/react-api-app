@@ -23,39 +23,44 @@ const First = () => {
       });
   }, []);
 
-  if (loading) return <p role="status">Loading posts...</p>;
-  if (error) return <p role="alert">Could not load posts: {error}</p>;
+  if (loading) return (
+    <section id="posts" className="data-card">
+      <div className="loading-state" role="status"><span className="spinner" /> Loading posts...</div>
+    </section>
+  );
+  if (error) return (
+    <section id="posts" className="data-card">
+      <div className="error-state" role="alert">Could not load posts: {error}</div>
+    </section>
+  );
 
   return (
-    <section className="w-full">
-      <h2 className="mb-4 text-center font-sans text-2xl font-semibold text-red-500 sm:text-3xl">
-        API data in React.jsx
-      </h2>
-      <div className="w-full overflow-x-auto rounded-lg">
-        <table className="w-full min-w-[720px] border-collapse">
+    <section id="posts" className="data-card">
+      <header className="data-card-header">
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-violet-300">Collection</p>
+          <h2 className="text-lg font-bold text-white">Posts</h2>
+        </div>
+        <span className="method-badge">FETCH / GET</span>
+      </header>
+      <div className="table-shell">
+        <table className="data-table">
+          <caption className="sr-only">Posts fetched with the browser fetch API</caption>
           <thead>
             <tr>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
-                User ID
-              </th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
-                ID
-              </th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
-                Post Title
-              </th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">
-                Post Body
-              </th>
+              <th>Post ID</th>
+              <th>User</th>
+              <th>Title</th>
+              <th>Body</th>
             </tr>
           </thead>
           <tbody>
             {data.map((post) => (
               <tr key={post.id}>
-                <td className="border border-gray-300 p-2 text-center">{post.userId}</td>
-                <td className="border border-gray-300 p-2 text-center">{post.id}</td>
-                <td className="border border-gray-300 p-2">{post.title}</td>
-                <td className="border border-gray-300 p-2">{post.body}</td>
+                <td className="id-cell">#{String(post.id).padStart(3, "0")}</td>
+                <td className="text-slate-400">User {post.userId}</td>
+                <td className="title-cell">{post.title}</td>
+                <td className="body-cell">{post.body}</td>
               </tr>
             ))}
           </tbody>

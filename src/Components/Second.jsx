@@ -19,29 +19,42 @@ const Second = () => {
       });
   }, []);
 
-  if (loading) return <p role="status">Loading users...</p>;
-  if (error) return <p role="alert">Could not load users: {error}</p>;
+  if (loading) return (
+    <section id="users" className="data-card">
+      <div className="loading-state" role="status"><span className="spinner" /> Loading users...</div>
+    </section>
+  );
+  if (error) return (
+    <section id="users" className="data-card">
+      <div className="error-state" role="alert">Could not load users: {error}</div>
+    </section>
+  );
 
   return (
-    <section className="w-full">
-      <h2 className="mb-4 text-center font-sans text-2xl font-semibold text-red-500 sm:text-3xl">
-        Axios API data: users
-      </h2>
-      <div className="w-full overflow-x-auto rounded-lg">
-        <table className="w-full min-w-[520px] table-fixed border-collapse">
+    <section id="users" className="data-card">
+      <header className="data-card-header">
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Directory</p>
+          <h2 className="text-lg font-bold text-white">Users</h2>
+        </div>
+        <span className="method-badge">AXIOS / GET</span>
+      </header>
+      <div className="table-shell">
+        <table className="data-table">
+          <caption className="sr-only">Users fetched with Axios</caption>
           <thead>
             <tr>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User ID</th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User Name</th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User Email</th>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
             </tr>
           </thead>
           <tbody>
             {userdata.map((data) => (
               <tr key={data.id}>
-                <td className="border border-gray-300 p-2">{data.id}</td>
-                <td className="border border-gray-300 p-2">{data.name}</td>
-                <td className="break-all border border-gray-300 p-2">{data.email}</td>
+                <td className="id-cell">#{String(data.id).padStart(2, "0")}</td>
+                <td className="title-cell">{data.name}</td>
+                <td><a className="text-cyan-300 hover:text-cyan-200" href={`mailto:${data.email}`}>{data.email}</a></td>
               </tr>
             ))}
           </tbody>

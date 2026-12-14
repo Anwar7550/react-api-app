@@ -19,29 +19,42 @@ const Axios = () => {
       });
   }, []);
 
-  if (loading) return <p role="status">Loading albums...</p>;
-  if (error) return <p role="alert">Could not load albums: {error}</p>;
+  if (loading) return (
+    <section id="albums" className="data-card">
+      <div className="loading-state" role="status"><span className="spinner" /> Loading albums...</div>
+    </section>
+  );
+  if (error) return (
+    <section id="albums" className="data-card">
+      <div className="error-state" role="alert">Could not load albums: {error}</div>
+    </section>
+  );
 
   return (
-    <section className="w-full">
-      <h2 className="mb-4 text-center font-sans text-2xl font-semibold text-red-500 sm:text-3xl">
-        Axios API data: albums
-      </h2>
-      <div className="w-full overflow-x-auto rounded-lg">
-        <table className="w-full min-w-[440px] border-collapse">
+    <section id="albums" className="data-card">
+      <header className="data-card-header">
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Library</p>
+          <h2 className="text-lg font-bold text-white">Albums</h2>
+        </div>
+        <span className="method-badge">AXIOS / GET</span>
+      </header>
+      <div className="table-shell">
+        <table className="data-table">
+          <caption className="sr-only">Albums fetched with Axios</caption>
           <thead>
             <tr>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">User ID</th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">Album ID</th>
-              <th className="border border-gray-300 bg-gray-100 p-2 text-left">Album title</th>
+              <th>Album ID</th>
+              <th>User</th>
+              <th>Title</th>
             </tr>
           </thead>
           <tbody>
             {userInfo.map((infooo) => (
               <tr key={infooo.id}>
-                <td className="border border-gray-300 p-2">{infooo.userId}</td>
-                <td className="border border-gray-300 p-2">{infooo.id}</td>
-                <td className="border border-gray-300 p-2">{infooo.title}</td>
+                <td className="id-cell">#{String(infooo.id).padStart(3, "0")}</td>
+                <td className="text-slate-400">User {infooo.userId}</td>
+                <td className="title-cell">{infooo.title}</td>
               </tr>
             ))}
           </tbody>
